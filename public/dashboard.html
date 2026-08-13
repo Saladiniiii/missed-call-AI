@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Missed Call AI Admin</title>
+    <link rel="stylesheet" href="/dashboard-assets/dashboard.css?v=delete-actions-1">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <span>Missed Call AI</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard pages">
+          <button class="nav-item active" type="button" data-page="home">Dashboard</button>
+          <button class="nav-item" type="button" data-page="conversations">Conversations</button>
+          <button class="nav-item" type="button" data-page="leads">Leads</button>
+          <button class="nav-item" type="button" data-page="prospecting">Prospecting</button>
+          <button class="nav-item" type="button" data-page="businesses">Businesses</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="lastUpdated">Loading</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshButton" class="button" type="button">Refresh</button>
+            <form method="post" action="/logout">
+              <button class="button secondary" type="submit">Logout</button>
+            </form>
+          </div>
+        </header>
+
+        <section id="page-home" class="page active">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>Businesses</span>
+              <strong id="activeBusinesses">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Conversations</span>
+              <strong id="totalConversations">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Leads</span>
+              <strong id="totalLeads">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Leads Today</span>
+              <strong id="leadsToday">0</strong>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Recent Leads</h2>
+            </div>
+            <div id="recentLeads" class="lead-list"></div>
+          </article>
+        </section>
+
+        <section id="page-conversations" class="page">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Conversations</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Customer Phone</th>
+                      <th>Last Customer Message</th>
+                      <th>Status</th>
+                      <th>Timestamp</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="conversationsTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Conversation Detail</h2>
+                <span id="selectedConversationBadge" class="badge">None</span>
+              </div>
+              <div id="conversationLead" class="lead-detail"></div>
+              <div id="conversationMessages" class="chat-history"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-leads" class="page">
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Leads</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Service Needed</th>
+                    <th>Urgency</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="page-prospecting" class="page">
+          <div class="stats-grid prospect-stats">
+            <article class="stat-card">
+              <span>Total Prospects</span>
+              <strong id="prospectTotal">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Contacted</span>
+              <strong id="prospectContacted">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Replied</span>
+              <strong id="prospectReplied">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Interested</span>
+              <strong id="prospectInterested">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Demos Scheduled</span>
+              <strong id="prospectDemos">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Active Pilots</span>
+              <strong id="prospectActivePilots">0</strong>
+            </article>
+          </div>
+
+          <article class="panel prospect-import-panel">
+            <div class="panel-header">
+              <h2>Import Prospects</h2>
+            </div>
+
+            <label class="field-label">
+              <span>Source</span>
+              <select id="importSource">
+                <option value="CSV">CSV</option>
+                <option value="Google Maps Export">Google Maps Export</option>
+                <option value="Manual Entry">Manual Entry</option>
+              </select>
+            </label>
+
+            <div id="csvImportPanel" class="import-section">
+              <div class="form-grid two">
+                <label>
+                  <span>Filename / Source Label</span>
+                  <input id="importSourceLabel">
+                </label>
+                <label>
+                  <span>File</span>
+                  <input id="importFile" type="file" accept=".csv,text/csv">
+                </label>
+              </div>
+              <label>
+                <span>CSV Text</span>
+                <textarea id="importCsvText" rows="5"></textarea>
+              </label>
+              <div class="action-row">
+                <button id="previewImportButton" class="button" type="button">Preview</button>
+                <button id="importValidButton" class="button" type="button" disabled>Import Valid Prospects</button>
+              </div>
+              <div id="importStatus" class="review-output empty">No import preview yet</div>
+              <div class="table-wrap import-preview-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Row</th>
+                      <th>Company</th>
+                      <th>Contact</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Status</th>
+                      <th>Validation / Duplicate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="importPreviewTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <form id="manualProspectForm" class="import-section action-form" hidden>
+              <div class="form-grid two">
+                <label>
+                  <span>Company</span>
+                  <input name="company_name" required>
+                </label>
+                <label>
+                  <span>Contact</span>
+                  <input name="contact_name">
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email">
+                </label>
+                <label>
+                  <span>Phone</span>
+                  <input name="phone">
+                </label>
+                <label>
+                  <span>Website</span>
+                  <input name="website">
+                </label>
+                <label>
+                  <span>Industry</span>
+                  <input name="industry">
+                </label>
+                <label>
+                  <span>Location</span>
+                  <input name="location">
+                </label>
+                <label>
+                  <span>Pain Points</span>
+                  <input name="pain_points">
+                </label>
+              </div>
+              <label>
+                <span>Notes</span>
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+              <button class="button" type="submit">Add Prospect</button>
+            </form>
+          </article>
+
+          <div class="prospecting-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Prospects</h2>
+              </div>
+              <div id="prospectList" class="prospect-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Prospect Detail</h2>
+                <span id="selectedProspectBadge" class="badge">None</span>
+              </div>
+
+              <div id="prospectDetail" class="prospect-detail"></div>
+
+              <label class="field-label">
+                <span>Status</span>
+                <select id="prospectStatus"></select>
+              </label>
+
+              <div class="action-row">
+                <button id="scoreProspectButton" class="button" type="button">Score</button>
+                <button id="generateDraftButton" class="button" type="button">Generate Draft</button>
+                <button id="deleteProspectButton" class="button danger" type="button">Delete Prospect</button>
+              </div>
+
+              <form id="logActivityForm" class="action-form">
+                <h3>Manual Activity</h3>
+                <div class="form-grid two">
+                  <label>
+                    <span>Type</span>
+                    <select name="activity_type">
+                      <option value="note">Note</option>
+                      <option value="email">Email</option>
+                      <option value="call">Call</option>
+                      <option value="reply">Reply</option>
+                      <option value="demo">Demo</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Direction</span>
+                    <select name="direction">
+                      <option value="">None</option>
+                      <option value="outbound">Outbound</option>
+                      <option value="inbound">Inbound</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Summary</span>
+                  <input name="summary">
+                </label>
+                <label>
+                  <span>Body</span>
+                  <textarea name="body" rows="3"></textarea>
+                </label>
+                <button class="button" type="submit">Log Activity</button>
+              </form>
+
+              <form id="classifyReplyForm" class="action-form">
+                <h3>Reply Classification</h3>
+                <label>
+                  <span>Reply</span>
+                  <textarea name="reply_text" rows="4"></textarea>
+                </label>
+                <button class="button" type="submit">Classify Reply</button>
+                <div id="replyClassificationResult" class="review-output empty">No suggested reply yet</div>
+              </form>
+
+              <form id="followupForm" class="action-form">
+                <h3>Follow-Up</h3>
+                <label>
+                  <span>Task</span>
+                  <input name="task">
+                </label>
+                <label>
+                  <span>Due</span>
+                  <input name="due_at" type="datetime-local">
+                </label>
+                <label>
+                  <span>Notes</span>
+                  <textarea name="notes" rows="3"></textarea>
+                </label>
+                <button class="button" type="submit">Create Follow-Up</button>
+              </form>
+            </article>
+
+            <div class="stacked-panels">
+              <article class="panel">
+                <div class="panel-header">
+                  <h2>Recent Activity</h2>
+                </div>
+                <div id="recentProspectActivity" class="compact-list"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <h2>Due Follow-Ups</h2>
+                </div>
+                <div id="dueFollowups" class="compact-list"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <h2>Highest Scoring</h2>
+                </div>
+                <div id="highestScoringProspects" class="compact-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-businesses" class="page">
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Businesses</h2>
+            </div>
+            <div id="businessForms" class="business-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/dashboard-assets/dashboard.js?v=delete-actions-1"></script>
+  </body>
+</html>

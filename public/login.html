@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Missed Call AI Login</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        align-items: center;
+        background: #f3f6fb;
+        color: #0f1f38;
+        display: flex;
+        font-family: Arial, sans-serif;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      form {
+        background: #fff;
+        border: 1px solid #dce4f1;
+        border-radius: 8px;
+        display: grid;
+        gap: 14px;
+        padding: 28px;
+        width: min(400px, calc(100vw - 32px));
+      }
+
+      h1 {
+        font-size: 24px;
+        margin: 0 0 6px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      input,
+      button {
+        border-radius: 8px;
+        font: inherit;
+        min-height: 42px;
+      }
+
+      input {
+        border: 1px solid #cfd8e6;
+        padding: 8px 10px;
+      }
+
+      button {
+        background: #2563eb;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 800;
+        padding: 8px 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <form method="post" action="/login">
+      <h1>Missed Call AI</h1>
+      <label>
+        Username
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Log In</button>
+    </form>
+  </body>
+</html>

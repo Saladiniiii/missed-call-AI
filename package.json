@@ -1,0 +1,33 @@
+{
+  "name": "missed-call-ai",
+  "version": "1.0.0",
+  "description": "SMS lead-capture and prospecting CRM built with Node.js, MySQL, Twilio, and OpenAI.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test:mvp": "node --test tests/mvp.test.js",
+    "test:prospecting": "node --test tests/prospecting.test.js",
+    "test:live-ai": "node --test tests/live-ai-behavior.test.js",
+    "test": "npm run test:mvp && npm run test:prospecting"
+  },
+  "keywords": [],
+  "author": "Christopher Saladini",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "csv-parse": "^7.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.22.5",
+    "openai": "^6.42.0",
+    "twilio": "^6.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "private": true
+}
